@@ -1,0 +1,48 @@
+
+import random 
+print("----Rock, Paper, Scissors Game----")
+
+
+while True:
+    print("Choose your option:")
+    print("1. Rock")
+    print("2. Paper")
+    print("3. Scissors")
+    print("4. Exit")
+
+    try:
+        pick = int(input("Enter your choice (1-4): "))
+        if pick < 1 or pick > 4:
+            print("Invalid choice. Please choose a number between 1 and 4.")
+
+        elif pick == 1:
+            user_choice = "rock"
+        elif pick == 2:
+            user_choice = "paper"
+        elif pick == 3:
+            user_choice = "scissors"
+        elif pick == 4:
+            print("Exiting the game. Goodbye!")
+            break
+    except ValueError:
+        print("Invalid input. Please enter a number between 1 and 4.")
+
+        
+    choices = ["rock", "paper", "scissors"] # choice list for ai to pick 
+    ai_choice = random.choice(choices) # ai pick random from choices list
+
+    print(f"You chose: {user_choice}")
+    print(f"AI chose: {ai_choice}")
+    
+
+    if user_choice == ai_choice:
+        print("It's a tie!")
+
+    elif (user_choice == "rock" and ai_choice == "scissors") or \
+        (user_choice == "paper" and ai_choice == "rock") or \
+        (user_choice == "scissors" and ai_choice == "paper"): 
+        print("You win!\n")
+        #above all are win situations for user
+    else:
+        print("Bot wins!\n")  # otherwise bot wins
+
