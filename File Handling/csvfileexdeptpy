@@ -1,0 +1,8 @@
+import csv
+
+with open(r"C:\coding\PT course Python\File Handling\departments.csv", "r", newline='') as csvfile:
+    data = csv.reader(csvfile,delimiter = ' ')
+
+    for row in data:
+        print(' '.join(row))
+
