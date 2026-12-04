@@ -5,7 +5,7 @@ USE EmployeeDB;
 CREATE TABLE Departments
 (
     DepartmentID INT PRIMARY KEY AUTO_INCREMENT,
-    DepartmentName VARCHAR(50) NOT NULL UNIQUE,
+    DepartmentName VARCHAR(50)table1 NOT NULL UNIQUE,
     Location VARCHAR(50)
 );
 
@@ -74,6 +74,8 @@ VALUES
 ('Vikram','Nair','vikram@gmail.com',90000,'M',1),
 ('Anita','Kulkarni','anita@gmail.com',58000,'F',2);
 
+select * from employees;
+
 
 INSERT INTO Projects
 (ProjectName, Budget)
@@ -134,6 +136,8 @@ delete from employees
 where EmployeeID = 10;
 select * from employees;
 
+select * from employees;
+
 # 4 The Finance team frequently needs to retrieve employees working in a particular department.
 
 select *
@@ -149,3 +153,7 @@ call DepartmentIDInput(3);
 # 6 The Finance team frequently needs to retrieve employees working in a particular department. Create a stored procedure that accepts a Department ID as input.
 
 call deptid('Finance');
+
+SELECT *
+FROM Employees
+ORDER BY FirstName;
