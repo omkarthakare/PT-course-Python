@@ -7,7 +7,7 @@ class teacher(BaseModel):
 
 item = teacher(
     name= "Sonal",
-    salary= "12345",
+    salary= "123456",
     contact_email = "abc@gamail.com"
 )
 
