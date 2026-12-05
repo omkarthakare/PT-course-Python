@@ -1,0 +1,17 @@
+from pydantic import BaseModel, EmailStr, Field
+# install pydantic[email] first
+
+class Product(BaseModel):
+    title: str = Field(min_length=3, max_length=50)
+    price: float = Field(gt=0, description="Must be greater than zero")
+    contact_email: EmailStr
+
+
+item = Product(
+    title="Laptop",
+    price=9.369,
+    contact_email="sales@example.com"
+)
+
+print(item)
+print(item.model_dump())
