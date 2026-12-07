@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Float
-from employee_crud_notes.database import Base
+from .database import Base
 
 class Employee(Base):
     __tablename__ = "employees"

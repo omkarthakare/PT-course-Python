@@ -1,13 +1,12 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-import sqlalchemy
-import models
+import model
 import schemas
 import crud
 from database import engine, SessionLocal
 
 app= FastAPI()
-models.Base.metadata.create_all(bind=engine)
+model.Base.metadata.create_all(bind=engine)
 
 def get_db():
     db = SessionLocal()
@@ -16,7 +15,7 @@ def get_db():
     finally:
         db.close()
         
-@app.post("/employees/", response_model=schemas.Employee)
+@app.post("/employees/", response_model=schemas.EmployeeResponse)
 def create_employee(employee: schemas.EmployeeCreate, db: Session = Depends(get_db)):
     db_employee = crud.create_employee(db, employee)
     return db_employee

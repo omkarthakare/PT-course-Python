@@ -4,9 +4,9 @@ import schemas
 
 def create_employee(db: Session, employee: schemas.EmployeeCreate):
     db_employee = model.Employee(
-        FirstName=employee.firstName,
+        FirstName=employee.FirstName,
         Email=employee.Email,
-        Salary=employee.Salary
+        salary=employee.salary
     )
     db.add(db_employee)
     db.commit()
@@ -24,9 +24,9 @@ def update_employee(
         db: Session, employee_id: int, employee: schemas.EmployeeCreate):
     db_employee = db.query(model.Employee).filter(model.Employee.EmployeeID == employee_id).first()
     if db_employee:
-               db.employee.name = employee.firstName
-               db.employee.email = employee.Email
-               db.employee.salary = employee.Salary
+               db_employee.FirstName = employee.FirstName
+               db_employee.Email = employee.Email
+               db_employee.salary = employee.salary
 
                db.commit()
                db.refresh(db_employee)

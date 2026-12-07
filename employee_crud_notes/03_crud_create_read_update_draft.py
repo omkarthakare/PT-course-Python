@@ -20,7 +20,7 @@ def get_employees(db: Session):
 
 def get_employee_by_id(db: Session, employee_id: int):
     return db.query(model.Employee).filter(
-        model.Employee.id == employee_id).first()
+        model.Employee.EmployeeID == employee_id).first()
 
 def update_employee(
         db: Session,
@@ -28,4 +28,15 @@ def update_employee(
         emplyee: schemas.EmployeeCreate
 ):
 
-    db_employee = db.query()
+    db_employee = db.query(model.Employee).filter(
+        model.Employee.EmployeeID == emp_id).first()
+    if db_employee is None:
+        return None
+
+    db_employee.FirstName = emplyee.FirstName
+    db_employee.Email = emplyee.Email
+    db_employee.salary = emplyee.salary
+
+    db.commit()
+    db.refresh(db_employee)
+    return db_employee

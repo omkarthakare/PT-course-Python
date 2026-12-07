@@ -6,7 +6,7 @@ def create_employee(db: Session, employee: schemas.EmployeeCreate):
     db_employee = model.Employee(
         FirstName=employee.FirstName,
         Email=employee.Email,
-        Salary=employee.Salary
+        salary=employee.salary
     )
 
     db.add(db_employee)
@@ -43,7 +43,7 @@ def update_employee(
 
     db_employee.FirstName = employee.FirstName
     db_employee.Email = employee.Email
-    db_employee.Salary = employee.Salary
+    db_employee.salary = employee.salary
 
     db.commit()
     db.refresh(db_employee)

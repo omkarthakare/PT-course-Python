@@ -1,3 +1,24 @@
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy.orm import Session
+
+import crud
+import schemas
+from database import SessionLocal, engine
+import model
+
+
+app = FastAPI()
+model.Base.metadata.create_all(bind=engine)
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
 @app.put("/employees/{emp_id}",
          response_model=schemas.EmployeeResponse)
 def update_employee(
