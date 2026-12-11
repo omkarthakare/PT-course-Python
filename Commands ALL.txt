@@ -1,0 +1,11 @@
+#Django
+python -m venv .venv
+.venv\Scripts\activate
+.venv\Scripts\activate.bat
+python manage.py runserver
+django-admin startproject ProjectName
+python -m pip install Django      # inside the project after cd cmd
+python manage.py startapp Namemembers
+python manage.py migrate
+python manage.py makemigrations Namemembers
+python manage.py sqlmigrate members 0001
